@@ -1,12 +1,10 @@
-version: '3.4'
-
 services:
   druzhokbot:
     image: druzhokbot
     container_name: druzhokbot-container
     build:
       context: .
-      dockerfile: druzhokbot/Dockerfile
+      dockerfile: DruzhokBot.App/Dockerfile
     env_file:
       - .env
     restart: always

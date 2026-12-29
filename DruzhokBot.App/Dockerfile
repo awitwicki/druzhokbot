@@ -5,16 +5,16 @@ WORKDIR /app
 
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
-COPY ["druzhokbot/druzhokbot.csproj", "druzhokbot/"]
-RUN dotnet restore "druzhokbot/druzhokbot.csproj"
+COPY ["DruzhokBot.App/DruzhokBot.App.csproj", "DruzhokBot.App/"]
+RUN dotnet restore "DruzhokBot.App/DruzhokBot.App.csproj"
 COPY . .
-WORKDIR "/src/druzhokbot"
-RUN dotnet build "druzhokbot.csproj" -c Release -o /app/build
+WORKDIR "/src/DruzhokBot.App"
+RUN dotnet build "DruzhokBot.App.csproj" -c Release -o /app/build
 
 FROM build AS publish
-RUN dotnet publish "druzhokbot.csproj" -c Release -o /app/publish
+RUN dotnet publish "DruzhokBot.App.csproj" -c Release -o /app/publish
 
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "druzhokbot.dll"]
+ENTRYPOINT ["dotnet", "DruzhokBot.App.dll"]

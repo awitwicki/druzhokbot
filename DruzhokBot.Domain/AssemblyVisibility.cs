@@ -1,4 +1,4 @@
 using System.Runtime.CompilerServices;
 
-[assembly: InternalsVisibleTo("druzhokbot")]
-[assembly: InternalsVisibleTo("Tests")]
+[assembly: InternalsVisibleTo("DruzhokBot.App")]
+[assembly: InternalsVisibleTo("DruzhokBot.Tests")]

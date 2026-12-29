@@ -27,7 +27,6 @@ public class TelegramBotClientWrapper : ITelegramBotClientWrapper
         return _botClient.GetMe(cancellationToken: cancellationToken);
     }
 
-
     Task OnUpdate(Update update)
     {
         var task = new Task(() => { UpdateHandlerDelegate.Invoke(this, update, _cancellationToken); });
@@ -106,5 +105,18 @@ public class TelegramBotClientWrapper : ITelegramBotClientWrapper
         string? url = null, int? cacheTime = null, CancellationToken cancellationToken = default)
     {
         return _botClient.AnswerCallbackQuery(callbackQueryId, text, showAlert, url, cacheTime, cancellationToken);
+    }
+
+    public Task<UserProfilePhotos> GetUserProfilePhotosAsync(
+        long userId,
+        int offset = 0,
+        int limit = 100,
+        CancellationToken cancellationToken = default)
+    {
+        return _botClient.GetUserProfilePhotos(
+            userId: userId,
+            offset: offset,
+            limit: limit,
+            cancellationToken: cancellationToken);
     }
 }

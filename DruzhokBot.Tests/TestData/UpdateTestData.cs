@@ -2,7 +2,7 @@
 using DruzhokBot.Domain;
 using Telegram.Bot.Types;
 
-namespace Tests.TestData;
+namespace DruzhokBot.Tests.TestData;
 
 public static class UpdateTestData
 {
@@ -39,10 +39,58 @@ public static class UpdateTestData
     {
         return new Update
         {
-            Message = MessageTestData.UserJoinedMessage(userJoinedId, chatId)
+            ChatMember = new ChatMemberUpdated
+            {
+                Chat = new Chat { Id = chatId },
+                OldChatMember = new ChatMemberLeft
+                {
+                    User = new User { Id = userJoinedId, Username = "Jack" }
+                },
+                NewChatMember = new ChatMemberMember
+                {
+                    User = new User { Id = userJoinedId, Username = "Jack" }
+                }
+            }
         };
     }
     
+    public static Update UserJoinedViaRequest(long userJoinedId, int chatId)
+    {
+        return new Update
+        {
+            ChatMember = new ChatMemberUpdated
+            {
+                Chat = new Chat { Id = chatId },
+                OldChatMember = new ChatMemberLeft
+                {
+                    User = new User { Id = userJoinedId, Username = "Jack" }
+                },
+                NewChatMember = new ChatMemberMember
+                {
+                    User = new User { Id = userJoinedId, Username = "Jack" }
+                },
+                ViaJoinRequest = true
+            }
+        };
+    }
+
+    public static Update MemberStatusChanged(ChatMember oldChatMember, long userId, int chatId)
+    {
+        oldChatMember.User = new User { Id = userId, Username = "Jack" };
+        return new Update
+        {
+            ChatMember = new ChatMemberUpdated
+            {
+                Chat = new Chat { Id = chatId },
+                OldChatMember = oldChatMember,
+                NewChatMember = new ChatMemberMember
+                {
+                    User = new User { Id = userId, Username = "Jack" }
+                }
+            }
+        };
+    }
+
     public static Update RandomMessage(long userId, int chatId, int messageId)
     {
         return new Update
