@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Druzhok: keeps spam bots out of Telegram groups</title>
+    <meta name="description" content="A free bot that checks every newcomer to your Telegram group and kicks out spam bots.">
+    <link rel="canonical" href="https://awitwicki.github.io/druzhokbot/en/">
+    <link rel="alternate" hreflang="uk" href="https://awitwicki.github.io/druzhokbot/">
+    <link rel="alternate" hreflang="en" href="https://awitwicki.github.io/druzhokbot/en/">
+    <link rel="alternate" hreflang="x-default" href="https://awitwicki.github.io/druzhokbot/en/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Druzhok: keeps spam bots out of Telegram groups">
+    <meta property="og:description" content="A free bot that checks every newcomer to your Telegram group and kicks out spam bots.">
+    <meta property="og:url" content="https://awitwicki.github.io/druzhokbot/en/">
+    <meta property="og:image" content="https://awitwicki.github.io/druzhokbot/logo.png">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&amp;family=Unbounded:wght@700&amp;display=swap">
+    <link rel="stylesheet" href="../index.css">
+</head>
+
+<body>
+    <header class="hero">
+        <div class="wrap topbar">
+            <span class="brand">Druzhok</span>
+            <a href="../" lang="uk" hreflang="uk">Українська</a>
+        </div>
+        <div class="wrap hero-grid">
+            <div class="intro">
+                <h1>Hi, I’m Druzhok!</h1>
+                <p>I guard Telegram groups against spam bots. Every newcomer gets 90 seconds to press the right button. Anyone who fails gets kicked.</p>
+                <div class="actions">
+                    <a class="add-button" href="https://t.me/termiraptor_bot?startgroup=test&amp;admin=delete_messages+restrict_members">Add to a group</a>
+                    <a href="https://github.com/awitwicki/druzhokbot">Code on GitHub</a>
+                </div>
+            </div>
+            <img class="dog" src="../dog.webp" width="900" height="672" alt="A yellow four-legged robot dog">
+            <section class="chat" aria-labelledby="demo-title">
+                <div class="chat-head">
+                    <h2 id="demo-title">Try the check yourself</h2>
+                    <span class="timer" id="timer" role="timer" aria-label="Time left"></span>
+                </div>
+                <div class="log" id="log" role="log" tabindex="0" aria-labelledby="demo-title">
+                    <p class="note">You joined the group</p>
+                    <div class="bubble"><strong>Druzhok</strong>Welcome! To keep this group safe from bots, please complete a quick check. Press the “🚫🤖” button below this message. Hurry, you have 90 seconds before you’re removed from the chat.</div>
+                </div>
+                <form class="composer" id="composer" autocomplete="off" hidden>
+                    <input type="text" maxlength="200" placeholder="Write a message" aria-label="Write a message">
+                    <button type="submit">Send</button>
+                </form>
+            </section>
+        </div>
+    </header>
+
+    <main>
+        <section class="wrap outcomes">
+            <h2>What happens to newcomers</h2>
+            <div class="outcome">
+                <div class="key-sample" aria-hidden="true">🚫🤖</div>
+                <div>
+                    <h3>They press the right button</h3>
+                    <p>I remove the check and they can chat as usual.</p>
+                </div>
+            </div>
+            <div class="outcome">
+                <div class="key-sample" aria-hidden="true">🦾🤖</div>
+                <div>
+                    <h3>They press the wrong one</h3>
+                    <p>I kick them right away. They can rejoin and try again in a few minutes.</p>
+                </div>
+            </div>
+            <div class="outcome">
+                <div class="key-sample time" aria-hidden="true">0:00</div>
+                <div>
+                    <h3>They do nothing for 90 seconds</h3>
+                    <p>I kick them too, and clear away the check message.</p>
+                </div>
+            </div>
+            <p class="also">Until a newcomer passes the check, I delete everything they post. Nobody else can press the button for them. I also clear away the service messages about who joined and who left.</p>
+        </section>
+
+        <section class="setup">
+            <div class="wrap">
+                <h2>How to set me up</h2>
+                <ol>
+                    <li>Press “Add to a group” and choose your group.</li>
+                    <li>Make me an admin and allow me to delete messages and ban users.</li>
+                    <li>That’s it. I’ll check the next newcomer myself. My messages in the chat are in Ukrainian.</li>
+                </ol>
+                <a class="add-button" href="https://t.me/termiraptor_bot?startgroup=test&amp;admin=delete_messages+restrict_members">Add to a group</a>
+            </div>
+        </section>
+
+        <section class="wrap host">
+            <div>
+                <h2>Run your own Druzhok</h2>
+                <p>The code is open. Create a bot with @BotFather, paste in its token and start it with Docker.</p>
+                <p><a href="https://github.com/awitwicki/druzhokbot">Open the repository</a></p>
+            </div>
+            <pre tabindex="0"><code>git clone https://github.com/awitwicki/druzhokbot.git
+cd druzhokbot
+echo "DRUZHOKBOT_TELEGRAM_TOKEN=your_token" &gt; .env
+docker-compose up -d</code></pre>
+        </section>
+    </main>
+
+    <script type="application/json" id="demo-text">
+{
+    "bot": "Druzhok",
+    "joined": "You joined the group",
+    "captcha": "Welcome! To keep this group safe from bots, please complete a quick check. Press the “🚫🤖” button below this message. Hurry, you have 90 seconds before you’re removed from the chat.",
+    "again": "Try again",
+    "rejoin": "Rejoin the group",
+    "passed": "Check passed. Welcome!",
+    "failed": "Wrong button. Druzhok kicked you from the chat.",
+    "timeout": "Your 90 seconds are up. Druzhok kicked you from the chat.",
+    "deleted": "Druzhok deleted your message: pass the check first.",
+    "humanKey": "Not a robot",
+    "robotKey": "Robot"
+}
+    </script>
+    <script src="../demo.js"></script>
+</body>
+
+</html>

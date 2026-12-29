@@ -1,120 +1,128 @@
 <!DOCTYPE html>
-<html lang="ua">
+<html lang="uk">
 
 <head>
     <meta charset="UTF-8">
-    <title>Дружок</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css"
-        integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-    <link href="index.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"
-        integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous" />
-    <link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' type='text/css'>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Дружок: захист Telegram-чатів від спам-ботів</title>
+    <meta name="description" content="Безкоштовний бот, який перевіряє кожного новачка в Telegram-групі та виганяє спам-ботів.">
+    <link rel="canonical" href="https://awitwicki.github.io/druzhokbot/">
+    <link rel="alternate" hreflang="uk" href="https://awitwicki.github.io/druzhokbot/">
+    <link rel="alternate" hreflang="en" href="https://awitwicki.github.io/druzhokbot/en/">
+    <link rel="alternate" hreflang="x-default" href="https://awitwicki.github.io/druzhokbot/en/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Дружок: захист Telegram-чатів від спам-ботів">
+    <meta property="og:description" content="Безкоштовний бот, який перевіряє кожного новачка в Telegram-групі та виганяє спам-ботів.">
+    <meta property="og:url" content="https://awitwicki.github.io/druzhokbot/">
+    <meta property="og:image" content="https://awitwicki.github.io/druzhokbot/logo.png">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&amp;family=Unbounded:wght@700&amp;display=swap">
+    <link rel="stylesheet" href="index.css">
 </head>
 
 <body>
-    <div class="container mt-5" style="max-width: 900px;">
-        <div class="row">
-            <div class="col-sm-6">
-                <div>
-                    <h1 class="mb-4">Привіт, я Дружок!</h1>
-                </div>
-                <div>
-                    <h5>Додай мене в свій чат, дай права адміна
-                        <br>і я слідкуватиму щоб твоя група
-                        <br>була завжди захищена від спам-ботів.
-                        </h2>
-                </div>
-            </div>
-            <div class="col-sm-6">
-                <img src="logo.png" class="img-logo ml-4">
-            </div>
+    <header class="hero">
+        <div class="wrap topbar">
+            <span class="brand">Дружок</span>
+            <a href="en/" lang="en" hreflang="en">English</a>
         </div>
-        <div class="row">
-            <div class="column mx-1">
-                <a href="https://t.me/termiraptor_bot?startgroup=test">
-                    <div class="badge-btn telegram-btn">
-                        <i class="fab fa-telegram fa-2x"></i>
-                        <div class="text-center">
-                            <span class="btn-text align-middle">Додати у чат</span>
-                        </div>
-                    </div>
-                </a>
+        <div class="wrap hero-grid">
+            <div class="intro">
+                <h1>Привіт, я&nbsp;Дружок!</h1>
+                <p>Я охороняю групи в Telegram від спам-ботів. Кожен новачок має 90 секунд, щоб натиснути правильну кнопку. Хто не впорався, вилітає з чату.</p>
+                <div class="actions">
+                    <a class="add-button" href="https://t.me/termiraptor_bot?startgroup=test&amp;admin=delete_messages+restrict_members">Додати в чат</a>
+                    <a href="https://github.com/awitwicki/druzhokbot">Код на GitHub</a>
+                </div>
             </div>
-            <div class="column mx-1">
-                <a href="https://github.com/awitwicki/druzhokbot" target="_blank">
-                    <div class="badge-btn github-btn">
-                        <i class="fab fa-github fa-2x"></i>
-                        <div class="text-center">
-                            <span class="btn-text">GitHub репо</span>
-                        </div>
-                    </div>
-                </a>
-            </div>
+            <img class="dog" src="dog.webp" width="900" height="672" alt="Жовтий чотириногий робот-собака">
+            <section class="chat" aria-labelledby="demo-title">
+                <div class="chat-head">
+                    <h2 id="demo-title">Спробуй пройти перевірку</h2>
+                    <span class="timer" id="timer" role="timer" aria-label="Залишилося часу"></span>
+                </div>
+                <div class="log" id="log" role="log" tabindex="0" aria-labelledby="demo-title">
+                    <p class="note">Ти приєднуєшся до групи</p>
+                    <div class="bubble"><strong>Дружок</strong>Ласкаво просимо! Щоб група була захищена від ботів, пройдіть просту верифікацію. Натисніть на кнопку «🚫🤖» під цим повідомленням. Поспішіть, у вас є 90 секунд до автоматичного виліту з чату.</div>
+                </div>
+                <form class="composer" id="composer" autocomplete="off" hidden>
+                    <input type="text" maxlength="200" placeholder="Напиши щось у чат" aria-label="Напиши щось у чат">
+                    <button type="submit">Надіслати</button>
+                </form>
+            </section>
         </div>
+    </header>
 
-        <div class="container-block pt-5">
-            <h2>Як я працюю:</h2>
-            <div class="card my-5 p-3">
-                <div class="info">
-                    <h5>Нова особа приєднується до чату</h5>
-                    <h6 class="join col-sm-4 p-1 mt-4"> xtoc6 joined the group </h6>
+    <main>
+        <section class="wrap outcomes">
+            <h2>Що буває з новачками</h2>
+            <div class="outcome">
+                <div class="key-sample" aria-hidden="true">🚫🤖</div>
+                <div>
+                    <h3>Натискає правильну кнопку</h3>
+                    <p>Я прибираю перевірку, і людина спокійно спілкується далі.</p>
                 </div>
             </div>
-            <div class="card my-5 p-3">
-                <div class="info">
-                    <h5>І має натиснути правильну кнопку за 90 секунд</h5>
-                    <img src="hello-screen.png" style="width: 100%;">
+            <div class="outcome">
+                <div class="key-sample" aria-hidden="true">🦾🤖</div>
+                <div>
+                    <h3>Помиляється</h3>
+                    <p>Одразу виганяю з чату. За кілька хвилин можна зайти й спробувати ще раз.</p>
                 </div>
             </div>
-            <div class="card my-5 p-3">
-                <div class="info">
-                    <h5>Писати повідомлення ця особа не може доки не пройде верифікацію
-                        <br>
-                        <br>
-                        Я буду видаляти будь-які її повідомлення
-                    </h5>
+            <div class="outcome">
+                <div class="key-sample time" aria-hidden="true">0:00</div>
+                <div>
+                    <h3>Мовчить 90 секунд</h3>
+                    <p>Теж виганяю, а повідомлення з перевіркою прибираю.</p>
                 </div>
             </div>
-            <div class="card my-5 p-3">
-                <div class="info">
-                    <h5>Коли вона натисне правильну кнопку я перестану це робити
-                    </h5>
-                </div>
-            </div>
-            <div class="card my-5 p-3">
-                <div class="info">
-                    <h5>Якщо вона помилиться або нічого не натисне то я її викину з чату і нехай пробує ще раз за якийсь час
-                    </h5>
-                </div>
-            </div>
-            <div class="row mt-3 mb-5">
-                <div class="column mx-1">
-                    <a href="https://t.me/termiraptor_bot?startgroup=test">
-                        <div class="badge-btn telegram-btn">
-                            <i class="fab fa-telegram fa-2x"></i>
-                            <div class="text-center">
-                                <span class="btn-text align-middle">Додати у чат</span>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="column mx-1">
-                    <a href="https://github.com/awitwicki/druzhokbot" target="_blank">
-                        <div class="badge-btn github-btn">
-                            <i class="fab fa-github fa-2x"></i>
-                            <div class="text-center">
-                                <span class="btn-text">GitHub репо</span>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </div>
-       
-    </div>
+            <p class="also">Доки новачок не пройшов перевірку, я видаляю всі його повідомлення. Натиснути кнопку замість нього ніхто не може. А ще я прибираю службові повідомлення про те, хто зайшов і хто вийшов.</p>
+        </section>
 
+        <section class="setup">
+            <div class="wrap">
+                <h2>Як мене підключити</h2>
+                <ol>
+                    <li>Натисни «Додати в чат» і вибери свою групу.</li>
+                    <li>Зроби мене адміністратором і дозволь видаляти повідомлення та блокувати користувачів.</li>
+                    <li>Готово. Наступного новачка я перевірю сам.</li>
+                </ol>
+                <a class="add-button" href="https://t.me/termiraptor_bot?startgroup=test&amp;admin=delete_messages+restrict_members">Додати в чат</a>
+            </div>
+        </section>
+
+        <section class="wrap host">
+            <div>
+                <h2>Запусти власного Дружка</h2>
+                <p>Код відкритий. Створи бота через @BotFather, встав його токен і запусти в Docker.</p>
+                <p><a href="https://github.com/awitwicki/druzhokbot">Відкрити репозиторій</a></p>
+            </div>
+            <pre tabindex="0"><code>git clone https://github.com/awitwicki/druzhokbot.git
+cd druzhokbot
+echo "DRUZHOKBOT_TELEGRAM_TOKEN=your_token" &gt; .env
+docker-compose up -d</code></pre>
+        </section>
+    </main>
+
+    <script type="application/json" id="demo-text">
+{
+    "bot": "Дружок",
+    "joined": "Ти приєднуєшся до групи",
+    "captcha": "Ласкаво просимо! Щоб група була захищена від ботів, пройдіть просту верифікацію. Натисніть на кнопку «🚫🤖» під цим повідомленням. Поспішіть, у вас є 90 секунд до автоматичного виліту з чату.",
+    "again": "Пройти ще раз",
+    "rejoin": "Зайти знову",
+    "passed": "Верифікація пройдена. Ласкаво просимо!",
+    "failed": "Неправильна кнопка. Дружок вигнав тебе з чату.",
+    "timeout": "90 секунд минули. Дружок вигнав тебе з чату.",
+    "deleted": "Дружок видалив твоє повідомлення: спершу пройди перевірку.",
+    "humanKey": "Не робот",
+    "robotKey": "Робот"
+}
+    </script>
+    <script src="demo.js"></script>
 </body>
 
 </html>
