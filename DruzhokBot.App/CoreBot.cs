@@ -235,7 +235,7 @@ public class CoreBot
                 ? string.Format(TextResources.NewUserVerificationMessageJoinRequest, userMention, targetName)
                 : string.Format(TextResources.NewUserVerificationMessage, userMention, targetName, captchaTimeoutSeconds);
 
-            Thread.Sleep(2 * 1000);
+            await Task.Delay(TimeSpan.FromSeconds(2), cancellationToken);
 
             var helloMessage = await botClient.SendTextMessageAsync(
                 chatId: chat.Id,

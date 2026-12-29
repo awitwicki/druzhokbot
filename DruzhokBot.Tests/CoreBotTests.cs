@@ -79,11 +79,11 @@ public class CoreBotTests
         const int chatId = 770;
         var update = UpdateTestData.UserJoined(userJoinedId, chatId);
 
-        // OnNewUser blocks synchronously on Thread.Sleep; run it on a worker so we can observe state
+        // OnNewUser completes only after the captcha timeout; run it unawaited so we can observe state
         // during the captcha wait rather than after it. The task is abandoned when the test ends.
         _ = Task.Run(() => coreBot.HandleUpdateAsync(_telegramBotClientWrapperMock.Object, update, new CancellationToken()));
 
-        // Wait enough time for the 2s pre-send sleep.
+        // Wait enough time for the 2s pre-send delay.
         await Task.Delay(3000);
 
         _telegramBotClientWrapperMock.Verify(mock => mock.SendTextMessageAsync(
@@ -98,6 +98,26 @@ public class CoreBotTests
             Times.Once());
 
         Assert.True(coreBot.UsersBanQueue.ContainsKey((userJoinedId, chatId)));
+    }
+
+    [Fact]
+    public async Task OnNewUser_DoesNotBlockCallingThreadBeforeSendingCaptcha()
+    {
+        var coreBot = CreateBot();
+        const long userJoinedId = 1;
+        const int chatId = 771;
+        var update = UpdateTestData.UserJoined(userJoinedId, chatId);
+        using var cts = new CancellationTokenSource();
+
+        var stopwatch = System.Diagnostics.Stopwatch.StartNew();
+        var handling = coreBot.HandleUpdateAsync(_telegramBotClientWrapperMock.Object, update, cts.Token);
+        stopwatch.Stop();
+
+        Assert.False(handling.IsCompleted);
+        Assert.True(stopwatch.Elapsed < TimeSpan.FromSeconds(1.5), $"Blocked for {stopwatch.Elapsed}");
+
+        cts.Cancel();
+        await handling;
     }
 
     [Fact]
@@ -431,7 +451,7 @@ public class CoreBotTests
         // Fire-and-forget; we only care about the synchronous RegisterJoin call.
         _ = Task.Run(() => coreBot.HandleUpdateAsync(_telegramBotClientWrapperMock.Object, update, new CancellationToken()));
 
-        // Give OnNewUser a moment to reach RegisterJoin (it's before the 2s Thread.Sleep).
+        // Give OnNewUser a moment to reach RegisterJoin (it's before the 2s delay).
         await Task.Delay(200);
 
         _attackDetectorMock.Verify(d => d.RegisterJoin(chatId), Times.Once);
@@ -488,7 +508,7 @@ public class CoreBotTests
         await Task.Delay(300);
 
         // Verify no AttackOverMessage was sent to this chat. The captcha message
-        // sent by the normal flow targets this chat id only after Thread.Sleep(2s);
+        // sent by the normal flow targets this chat id only after the 2s delay;
         // at 300ms we're still inside the 2s pre-send delay.
         _telegramBotClientWrapperMock.Verify(c => c.SendTextMessageAsync(
                 chatId,
